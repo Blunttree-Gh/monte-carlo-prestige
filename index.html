@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monte Carlo Prestige Guesthouse</title>
+<meta name="claude:search" content="Website for Monte Carlo Prestige Guesthouse in Senchi, next to The Royal Senchi Hotel. Shows rooms with photos, facilities, a location link and ways to book by phone or WhatsApp. No online payment. Green and brass palette with room photo slots.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: single scrolling page. Wide image-led rooms grid, calm green ground, brass accents for prices and buttons. */
+:root {
+  --bg: #eef2ec;
+  --surface: #ffffff;
+  --fg: #1d2b24;
+  --muted: #55655c;
+  --forest: #1f4a38;
+  --forest-ink: #ffffff;
+  --brass: #8a6420;
+  --line: #d3dbd1;
+  --ph: #dfe8dc;
+  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101a15; --surface: #18261f; --fg: #e6eee8; --muted: #a2b3a8;
+    --forest: #6fbf98; --forest-ink: #0d1712; --brass: #d3a85a; --line: #2a3b31; --ph: #1f3027;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101a15; --surface: #18261f; --fg: #e6eee8; --muted: #a2b3a8;
+  --forest: #6fbf98; --forest-ink: #0d1712; --brass: #d3a85a; --line: #2a3b31; --ph: #1f3027;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6;
+  padding-block: 0;
+}
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.1; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 8vw, 4.2rem); }
+h2 { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+h3 { font-size: 1.6rem; }
+p { margin: 0; max-width: 62ch; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 2px; }
+.eyebrow { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); font-weight: 700; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 18px; }
+.brand { font-family: var(--display); font-size: 1.35rem; font-weight: 700; letter-spacing: .01em; }
+.nav { display: flex; gap: 18px; font-size: .95rem; flex-wrap: wrap; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--fg); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 22px; border-radius: 4px; border: 1.5px solid var(--forest);
+  font: 700 .98rem var(--body); text-decoration: none; cursor: pointer;
+  background: var(--forest); color: var(--forest-ink);
+}
+.btn.ghost { background: transparent; color: var(--fg); border-color: var(--fg); }
+.btn.small { min-height: 40px; padding: 0 14px; font-size: .88rem; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; padding-block: 36px 56px; }
+.hero .lead { margin-top: 18px; font-size: 1.12rem; color: var(--muted); }
+.hero .btn-row { margin-top: 26px; }
+.hero .loc { margin-top: 18px; font-size: .92rem; color: var(--muted); }
+
+.ph {
+  position: relative; background: var(--ph); border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  aspect-ratio: 4 / 3; max-width: 100%; color: var(--forest);
+  display: flex; align-items: flex-end;
+}
+.ph svg.trees { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+.ph span {
+  position: relative; margin: 12px; padding: 4px 10px; font-size: .8rem; font-weight: 500;
+  background: var(--surface); color: var(--muted); border-radius: 3px;
+}
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+section { padding-block: 56px; border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 10px; margin-bottom: 30px; }
+.sec-head p { color: var(--muted); }
+
+.feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px 32px; }
+.feat { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.feat h3 { font-size: 1.3rem; }
+.feat p { color: var(--muted); font-size: .95rem; }
+.feat svg { width: 30px; height: 30px; color: var(--forest); }
+
+.rooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 24px; }
+.room { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.room .ph { aspect-ratio: 4 / 5; border: 0; border-bottom: 1px solid var(--line); border-radius: 6px 6px 0 0; }
+.room-body { padding: 20px; display: grid; gap: 12px; align-content: start; }
+.room-desc { color: var(--muted); font-size: .95rem; }
+.price { font-family: var(--display); font-size: 2rem; font-weight: 700; color: var(--brass); font-variant-numeric: tabular-nums; }
+.price small { font-family: var(--body); font-size: .85rem; font-weight: 400; color: var(--muted); }
+.room ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: .94rem; color: var(--muted); }
+.room li::before { content: "\2013\00a0"; color: var(--brass); }
+.note { margin-top: 20px; font-size: .92rem; color: var(--muted); }
+
+.gallery .ph { aspect-ratio: 3 / 4; }
+.sub { margin: 44px 0 18px; font-size: 1.7rem; }
+.aerial { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.aerial .ph { aspect-ratio: 16 / 9; }
+.hero .ph { aspect-ratio: 4 / 5; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+
+.book { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.contact-card { background: var(--forest); color: var(--forest-ink); border-radius: 6px; padding: 28px; display: grid; gap: 16px; }
+.contact-card h3 { font-size: 1.8rem; }
+.contact-card .num { font-size: 1.7rem; font-weight: 700; letter-spacing: .02em; user-select: all; font-variant-numeric: tabular-nums; }
+.contact-card .btn { background: var(--forest-ink); color: var(--forest); border-color: var(--forest-ink); }
+.contact-card .btn.ghost { background: transparent; color: var(--forest-ink); }
+.contact-card p { opacity: .9; }
+form { display: grid; gap: 14px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+label { display: grid; gap: 4px; font-size: .86rem; font-weight: 700; color: var(--muted); min-width: 0; }
+input, select {
+  font: 400 1rem var(--body); min-height: 46px; padding: 0 12px; border-radius: 4px; width: 100%;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--fg);
+}
+.full { grid-column: 1 / -1; }
+.hint { font-size: .86rem; color: var(--muted); }
+
+.loc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.map {
+  aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 6px; background: var(--ph);
+  display: grid; place-items: center; text-align: center; padding: 20px; max-width: 100%; color: var(--forest);
+}
+.map svg { width: 56px; height: 56px; margin-inline: auto; }
+.map p { margin: 8px auto 14px; color: var(--muted); }
+
+.theme { background: none; border: 0; color: var(--muted); font: inherit; font-size: .88rem; cursor: pointer; text-decoration: underline; padding: 8px 0; }
+footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; }
+
+@media (max-width: 760px) {
+  .hero, .book, .loc-grid { grid-template-columns: 1fr; gap: 28px; }
+  .hero { padding-block: 20px 40px; }
+  .nav { display: none; }
+  section { padding-block: 44px; }
+}
+@media (max-width: 420px) { .fields { grid-template-columns: 1fr; } }
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="trees" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice">
+      <g fill="currentColor">
+        <rect x="60" y="190" width="8" height="110"/><circle cx="64" cy="170" r="48"/><circle cx="36" cy="195" r="30"/><circle cx="94" cy="195" r="30"/>
+        <rect x="190" y="150" width="10" height="150"/><circle cx="195" cy="120" r="62"/><circle cx="158" cy="155" r="38"/><circle cx="234" cy="155" r="38"/>
+        <rect x="320" y="205" width="7" height="95"/><circle cx="324" cy="188" r="40"/><circle cx="300" cy="210" r="26"/><circle cx="350" cy="210" r="26"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Monte Carlo Prestige</div>
+    <nav class="nav" aria-label="Main">
+      <a href="#rooms">Rooms</a><a href="#facilities">Facilities</a><a href="#book">Book</a><a href="#find-us">Find us</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Guesthouse in Senchi</div>
+      <h1 style="margin-top:12px">Monte Carlo Prestige Guesthouse</h1>
+      <p class="lead">A quiet stay among tall trees, right next to The Royal Senchi Hotel. Every room is ensuite and air-conditioned, with WiFi, breakfast and standby power all day and night.</p>
+      <div class="btn-row">
+        <a class="btn" href="#book">Book a room</a>
+        <a class="btn ghost" href="#rooms">See rooms and prices</a>
+      </div>
+      <p class="loc">Senchi, adjacent The Royal Senchi Hotel</p>
+    </div>
+    <div class="ph" data-slot="hero"><img src="img/grounds.jpg" alt="Palm trees and the guesthouse compound seen from the upper floor"></div>
+  </div>
+
+  <section id="facilities">
+    <div class="sec-head">
+      <div class="eyebrow">What you get</div>
+      <h2>Calm, cool and powered</h2>
+      <p>Senchi is known for its quiet. The guesthouse sits in the same stillness, with the comforts that make a stay easy.</p>
+    </div>
+    <div class="feats">
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v6M9 6l3 3 3-3M4 12h16M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/></svg>
+        <h3>Air-conditioned rooms</h3><p>Every room has its own AC, so nights stay cool.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <h3>Ensuite bathrooms</h3><p>Private bathroom in every room, no sharing.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        <h3>Standby generator</h3><p>If the grid goes off, the lights and AC stay on.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0M12 20h.01"/></svg>
+        <h3>WiFi</h3><p>Stay connected for work or streaming.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14a0 0 0 0 1 0 0 7 7 0 0 1-7 7 7 7 0 0 1-7-7zM19 12h1.5a2 2 0 0 1 0 4H18M8 4c0 1.5 1 1.5 1 3M12 4c0 1.5 1 1.5 1 3"/></svg>
+        <h3>Breakfast</h3><p>Start the day with breakfast included in your stay.</p>
+      </div>
+      <div class="feat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-7M12 15c-4 0-6-3-6-6 0-3 2-5 6-7 4 2 6 4 6 7 0 3-2 6-6 6z"/></svg>
+        <h3>Trees and quiet</h3><p>A serene compound with beautiful trees and a calm setting.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rooms">
+    <div class="sec-head">
+      <div class="eyebrow">Rooms and prices</div>
+      <h2>Our rooms</h2>
+      <p>All rooms sleep two guests, are ensuite and air-conditioned, and include WiFi and breakfast. Call or WhatsApp us for current room rates.</p>
+    </div>
+    <div class="rooms">
+      <article class="room">
+        <div class="ph" data-slot="room1"><img src="img/room1.jpg" alt="Large room with a wooden ceiling, sofas and a double bed" loading="lazy"></div>
+        <div class="room-body">
+          <h3>Room with sitting area</h3>
+          <p class="room-desc">A large room with a polished wood ceiling, sofas and a double bed.</p>
+          <ul><li>Sleeps 2 guests</li><li>Ensuite bathroom</li><li>Air-conditioning</li><li>WiFi and breakfast</li></ul>
+          <a class="btn small ghost" href="#book" data-room="Room with sitting area">Book this room</a>
+        </div>
+      </article>
+      <article class="room">
+        <div class="ph" data-slot="room2"><img src="img/room2.jpg" alt="Room with a big bed, wall-mounted TV and mini fridge" loading="lazy"></div>
+        <div class="room-body">
+          <h3>Room with TV and fridge</h3>
+          <p class="room-desc">A bright room with a wall-mounted TV, mini fridge and a big bed.</p>
+          <ul><li>Sleeps 2 guests</li><li>Ensuite bathroom</li><li>Air-conditioning</li><li>WiFi and breakfast</li></ul>
+          <a class="btn small ghost" href="#book" data-room="Room with TV and fridge">Book this room</a>
+        </div>
+      </article>
+      <article class="room">
+        <div class="ph" data-slot="room3"><img src="img/room3.jpg" alt="Room with a double bed, desk, TV and ensuite bathroom" loading="lazy"></div>
+        <div class="room-body">
+          <h3>Room with desk</h3>
+          <p class="room-desc">A room with a work desk, TV, fan and a tiled ensuite bathroom.</p>
+          <ul><li>Sleeps 2 guests</li><li>Ensuite bathroom</li><li>Air-conditioning</li><li>WiFi and breakfast</li></ul>
+          <a class="btn small ghost" href="#book" data-room="Room with desk">Book this room</a>
+        </div>
+      </article>
+      <article class="room">
+        <div class="ph" data-slot="room4"><img src="img/room4.jpg" alt="Room with a large quilted bed, fan and mini fridge" loading="lazy"></div>
+        <div class="room-body">
+          <h3>Room with quilted bed</h3>
+          <p class="room-desc">A calm room with a large bed, ceiling fan and a mini fridge by the door.</p>
+          <ul><li>Sleeps 2 guests</li><li>Ensuite bathroom</li><li>Air-conditioning</li><li>WiFi and breakfast</li></ul>
+          <a class="btn small ghost" href="#book" data-room="Room with quilted bed">Book this room</a>
+        </div>
+      </article>
+    </div>
+    <p class="note">Check-in is any time. Check-out is 12 noon. Nothing is paid on this website.</p>
+  </section>
+
+  <section id="gallery">
+    <div class="sec-head">
+      <div class="eyebrow">Around the guesthouse</div>
+      <h2>Take a look around</h2>
+      <p>Quiet corridors, polished floors and a green compound.</p>
+    </div>
+    <div class="gallery">
+      <div class="ph" data-slot="g-entrance"><img src="img/entrance.jpg" alt="Guesthouse entrance and front of the building" loading="lazy"><span>Entrance</span></div>
+      <div class="ph" data-slot="g-compound"><img src="img/compound.jpg" alt="Parking area and gardens with palm trees" loading="lazy"><span>Parking and gardens</span></div>
+      <div class="ph" data-slot="g-corridor"><img src="img/corridor-blue.jpg" alt="Bright blue corridor with tiled floor leading past the room doors" loading="lazy"><span>Upstairs corridor</span></div>
+      <div class="ph" data-slot="g-hall07"><img src="img/hall-door07.jpg" alt="Polished black marble hallway with a decorative ceiling" loading="lazy"><span>Marble hallway</span></div>
+      <div class="ph" data-slot="g-hall06"><img src="img/hall-door06.jpg" alt="Long hallway with room doors, marble floor and a patterned ceiling" loading="lazy"><span>Hallway to the rooms</span></div>
+      <div class="ph" data-slot="g-bed"><img src="img/mood-bed.jpg" alt="Large bed with a quilted cover and soft evening lighting" loading="lazy"><span>Evening mood lighting</span></div>
+    </div>
+      <h3 class="sub">From above</h3>
+    <div class="aerial">
+      <div class="ph" data-slot="a-building"><img src="img/aerial-building.jpg" alt="Aerial view of the two-storey guesthouse with palm trees and the parking area" loading="lazy"><span>The guesthouse and parking</span></div>
+      <div class="ph" data-slot="a-wide"><img src="img/aerial-wide.jpg" alt="Aerial view of the guesthouse, neighbouring buildings and gardens" loading="lazy"><span>Guesthouse and gardens</span></div>
+      <div class="ph" data-slot="a-top"><img src="img/aerial-top.jpg" alt="Top-down view of the compound, car park and gardens" loading="lazy"><span>The compound from above</span></div>
+      <div class="ph" data-slot="a-trees"><img src="img/aerial-trees.jpg" alt="Mango trees in front of the guesthouse seen from the air" loading="lazy"><span>Shade trees at the front</span></div>
+    </div>
+  </section>
+
+  <section id="book">
+    <div class="sec-head">
+      <div class="eyebrow">Book your stay</div>
+      <h2>Book by phone or WhatsApp</h2>
+      <p>No payment is taken online. Tell us your dates and we will confirm availability directly.</p>
+    </div>
+    <div class="book">
+      <div class="contact-card">
+        <h3>Call or WhatsApp</h3>
+        <div class="num" id="num">+233 24 485 2872</div>
+        <div class="btn-row">
+          <a class="btn" id="wa-direct" href="https://wa.me/233244852872" target="_blank" rel="noopener">WhatsApp us</a>
+          <a class="btn ghost" href="tel:+233244852872">Call now</a>
+          <button class="btn ghost" id="copy" type="button">Copy number</button>
+        </div>
+        <p id="copy-msg" class="hint" style="color:inherit;opacity:.85" aria-live="polite">If the call button does nothing on your device, dial the number above.</p>
+      </div>
+      <form id="enq" aria-label="Booking enquiry">
+        <div class="fields">
+          <label class="full" for="name">Your name<input id="name" type="text" autocomplete="name" placeholder="e.g. Ama Mensah"></label>
+          <label for="in">Check-in<input id="in" type="date"></label>
+          <label for="out">Check-out<input id="out" type="date"></label>
+          <label for="room">Room
+            <select id="room">
+              <option>Room with sitting area</option>
+              <option>Room with TV and fridge</option>
+              <option>Room with desk</option>
+              <option>Room with quilted bed</option>
+              <option>Not sure yet</option>
+            </select>
+          </label>
+          <label for="rooms-n">Number of rooms<input id="rooms-n" type="number" min="1" max="10" value="1"></label>
+        </div>
+        <a class="btn" id="wa" href="https://wa.me/233244852872" target="_blank" rel="noopener">Send enquiry on WhatsApp</a>
+        <p class="hint">This opens WhatsApp with your details filled in. Nothing is sent until you press send there.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="find-us">
+    <div class="loc-grid">
+      <div class="sec-head" style="margin:0">
+        <div class="eyebrow">Find us</div>
+        <h2>Next to The Royal Senchi Hotel</h2>
+        <p>We are in Senchi, right beside The Royal Senchi Hotel. Open the pin in Google Maps for directions from where you are.</p>
+        <div class="btn-row" style="margin-top:10px">
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&query=6.2140259,0.0880764" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+      <div class="map">
+        <div>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <p>Monte Carlo Prestige Guesthouse<br>Senchi, adjacent The Royal Senchi Hotel</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>Monte Carlo Prestige Guesthouse · Senchi, adjacent The Royal Senchi Hotel</div>
+    <div>+233 24 485 2872 <button class="theme" id="theme" type="button">Switch light or dark</button></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var NUM = "+233 24 485 2872";
+  var WA = "https://wa.me/233244852872";
+  var $ = function (id) { return document.getElementById(id); };
+
+  function build() {
+    var lines = ["Hello, I would like to book at Monte Carlo Prestige Guesthouse."];
+    if ($("name").value.trim()) lines.push("Name: " + $("name").value.trim());
+    lines.push("Room: " + $("room").value + " x " + ($("rooms-n").value || 1));
+    if ($("in").value) lines.push("Check-in: " + $("in").value);
+    if ($("out").value) lines.push("Check-out: " + $("out").value);
+    lines.push("Please confirm availability.");
+    $("wa").href = WA + "?text=" + encodeURIComponent(lines.join("\n"));
+  }
+  ["name", "in", "out", "room", "rooms-n"].forEach(function (id) {
+    $(id).addEventListener("input", build);
+    $(id).addEventListener("change", build);
+  });
+  $("enq").addEventListener("submit", function (e) { e.preventDefault(); });
+  document.querySelectorAll("[data-room]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var v = a.getAttribute("data-room"), s = $("room");
+      for (var i = 0; i < s.options.length; i++) if (s.options[i].text === v) s.selectedIndex = i;
+      build();
+    });
+  });
+  $("out").addEventListener("change", function () {
+    if ($("in").value && $("out").value && $("out").value <= $("in").value) { $("out").value = ""; build(); }
+  });
+
+  $("copy").addEventListener("click", function () {
+    var msg = $("copy-msg");
+    function ok() { msg.textContent = "Number copied."; }
+    function fail() {
+      var r = document.createRange(); r.selectNodeContents($("num"));
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      msg.textContent = "Number selected. Copy it from your device menu.";
+    }
+    try { navigator.clipboard.writeText(NUM).then(ok, fail); } catch (e) { fail(); }
+  });
+
+  $("theme").addEventListener("click", function () {
+    var root = document.documentElement;
+    var dark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    root.setAttribute("data-theme", dark ? "light" : "dark");
+  });
+  build();
+})();
+</script>
+
+</body>
+</html>
