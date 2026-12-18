@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservations & Enquiries | Monte Carlo Prestige Guesthouse</title>
+  <meta name="description" content="Enquire about room availability and reservations at Monte Carlo Prestige Guesthouse in Senchi, Ghana. Contact us by WhatsApp or telephone.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="Monte Carlo Prestige home">Monte Carlo Prestige</a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span class="menu-icon" aria-hidden="true">☰</span>
+      <span class="menu-label">Menu</span>
+    </button>
+    <nav class="nav" id="main-nav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="facilities.html">Facilities</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="reservations.html" aria-current="page">Reservations</a>
+      <a href="location.html">Location</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-intro">
+      <div class="eyebrow">Plan your visit</div>
+      <h1>Reservations & Enquiries</h1>
+      <p>Planning a visit to Senchi? Send us your preferred dates and room requirements. Our team will assist you with availability and current room rates.</p>
+    </section>
+
+    <section class="page-section">
+      <div class="book">
+        <div class="contact-card">
+          <div class="eyebrow">Make an enquiry</div>
+          <h2>Tell us about your stay.</h2>
+          <p>Complete the details below. Your enquiry will open in WhatsApp, where you can review the message and send it to our team.</p>
+
+          <form id="enq" aria-label="Reservation enquiry">
+            <div class="fields">
+              <label class="full" for="name">
+                Your name
+                <input id="name" type="text" autocomplete="name" placeholder="e.g. Ama Mensah">
+              </label>
+
+              <label for="in">
+                Check-in
+                <input id="in" type="date">
+              </label>
+
+              <label for="out">
+                Check-out
+                <input id="out" type="date">
+              </label>
+
+              <label for="room">
+                Preferred room
+                <select id="room">
+                  <option>Room with sitting area</option>
+                  <option>Room with TV and fridge</option>
+                  <option>Room with desk</option>
+                  <option>Room with quilted bed</option>
+                  <option>Not sure yet</option>
+                </select>
+              </label>
+
+              <label for="rooms-n">
+                Number of rooms
+                <input id="rooms-n" type="number" min="1" max="10" value="1">
+              </label>
+            </div>
+
+            <a class="btn" id="wa" href="https://wa.me/233244852872" target="_blank" rel="noopener">Continue to WhatsApp</a>
+            <p class="hint">WhatsApp will open with your enquiry details. Nothing is sent until you review and press Send in WhatsApp.</p>
+          </form>
+        </div>
+
+        <aside class="contact-card">
+          <div class="eyebrow">Speak with our team</div>
+          <h2>Prefer to contact us directly?</h2>
+          <p>For room availability, current rates and other questions, reach us by telephone or WhatsApp.</p>
+
+          <div class="btn-row">
+            <a class="btn" href="https://wa.me/233244852872" target="_blank" rel="noopener">WhatsApp us</a>
+            <a class="btn ghost" href="tel:+233244852872">Call us</a>
+          </div>
+
+          <p><strong>Telephone / WhatsApp</strong><br>
+          <a href="tel:+233244852872">+233 24 485 2872</a></p>
+
+          <p><strong>Location</strong><br>
+          Senchi, adjacent The Royal Senchi Hotel, Ghana.</p>
+
+          <p><strong>Check-out</strong><br>
+          12 noon.</p>
+
+          <p class="hint">Room rates are provided directly by our team. No online payment is collected through this website.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="sec-head">
+        <div class="eyebrow">Before you enquire</div>
+        <h2>A few helpful details</h2>
+      </div>
+
+      <div class="feats">
+        <div class="feat">
+          <h3>Four guest rooms</h3>
+          <p>Choose your preferred room or select “Not sure yet” if you would like assistance.</p>
+        </div>
+        <div class="feat">
+          <h3>Comfortable stays</h3>
+          <p>All four rooms have private ensuite bathrooms, air-conditioning and WiFi.</p>
+        </div>
+        <div class="feat">
+          <h3>Personal assistance</h3>
+          <p>Contact our team to confirm availability and current rates before making your plans.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="site-links">
+      <a href="index.html">Home</a>
+      <a href="rooms.html">Rooms</a>
+      <a href="facilities.html">Facilities</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="reservations.html">Reservations</a>
+      <a href="location.html">Location</a>
+    </div>
+    <p>Monte Carlo Prestige Guesthouse · Senchi, Ghana</p>
+    <p><a href="tel:+233244852872">+233 24 485 2872</a></p>
+    <button class="theme-toggle" id="theme" type="button" aria-label="Toggle colour theme">Change theme</button>
+  </footer>
+
+</div>
+</body>
+</html>
